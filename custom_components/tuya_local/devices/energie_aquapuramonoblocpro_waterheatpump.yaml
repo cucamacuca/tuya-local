@@ -1,0 +1,305 @@
+name: Water heat pump
+products:
+  - id: zrw1sxjeqkkmcdls
+    manufacturer: Energie
+    model: AquaPura Monobloc Pro 300
+entities:
+  - entity: water_heater
+    dps:
+      - id: 1
+        name: operation_mode
+        type: boolean
+        mapping:
+          - dps_val: false
+            value: "off"
+          - dps_val: true
+            value: heat_pump
+      - id: 105
+        name: current_temperature
+        type: integer
+      - id: 116
+        name: temperature
+        type: integer
+        unit: C
+        range:
+          min: 1
+          max: 63
+      - id: 126
+        name: away_mode
+        type: boolean
+  - entity: select
+    name: Mode
+    icon: "mdi:speedometer"
+    dps:
+      - id: 5
+        name: option
+        type: string
+        mapping:
+          - dps_val: Eco
+            value: Eco
+          - dps_val: Auto
+            value: Auto
+          - dps_val: Boost
+            value: Boost
+  - entity: sensor
+    name: Probe 2 temperature
+    class: temperature
+    dps:
+      - id: 106
+        name: sensor
+        type: integer
+        unit: C
+        class: measurement
+        optional: true
+  - entity: sensor
+    name: Probe 3 temperature
+    class: temperature
+    dps:
+      - id: 107
+        name: sensor
+        type: integer
+        unit: C
+        class: measurement
+  - entity: sensor
+    name: Probe 4 temperature
+    class: temperature
+    dps:
+      - id: 108
+        name: sensor
+        type: integer
+        unit: C
+        class: measurement
+        optional: true
+  - entity: sensor
+    name: Compressor energy
+    class: energy
+    dps:
+      - id: 160
+        name: sensor
+        type: integer
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 1000
+  - entity: sensor
+    name: Electric heater energy
+    class: energy
+    dps:
+      - id: 159
+        name: sensor
+        type: integer
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 1000
+  - entity: sensor
+    name: Compressor status
+    icon: "mdi:heat-pump"
+    category: diagnostic
+    dps:
+      - id: 114
+        name: sensor
+        type: string
+  - entity: sensor
+    name: Electric heater status
+    icon: "mdi:heating-coil"
+    category: diagnostic
+    dps:
+      - id: 115
+        name: sensor
+        type: string
+  - entity: sensor
+    name: Heat pump state
+    category: diagnostic
+    dps:
+      - id: 156
+        name: sensor
+        type: string
+  - entity: sensor
+    name: Recirculation pump state
+    icon: "mdi:pump"
+    category: diagnostic
+    dps:
+      - id: 157
+        name: sensor
+        type: string
+  - entity: sensor
+    name: Fan state
+    icon: "mdi:fan"
+    category: diagnostic
+    dps:
+      - id: 165
+        name: sensor
+        type: string
+  - entity: sensor
+    name: Disinfection status
+    icon: "mdi:bacteria"
+    category: diagnostic
+    dps:
+      - id: 128
+        name: sensor
+        type: string
+  - entity: sensor
+    name: Auxiliary contact
+    category: diagnostic
+    dps:
+      - id: 139
+        name: sensor
+        type: string
+  - entity: sensor
+    name: Error code
+    icon: "mdi:alert-circle"
+    category: diagnostic
+    dps:
+      - id: 155
+        name: sensor
+        type: string
+        optional: true
+  - entity: binary_sensor
+    name: Solar PV signal
+    icon: "mdi:solar-power"
+    dps:
+      - id: 113
+        name: sensor
+        type: boolean
+  - entity: number
+    name: Compressor differential
+    category: config
+    icon: "mdi:thermometer-minus"
+    dps:
+      - id: 117
+        name: value
+        type: integer
+        unit: C
+        range:
+          min: 2
+          max: 20
+  - entity: number
+    name: Electric heater setpoint
+    category: config
+    icon: "mdi:thermometer-high"
+    dps:
+      - id: 118
+        name: value
+        type: integer
+        unit: C
+        range:
+          min: 1
+          max: 75
+  - entity: number
+    name: Electric heater differential
+    category: config
+    icon: "mdi:thermometer-minus"
+    dps:
+      - id: 119
+        name: value
+        type: integer
+        unit: C
+        range:
+          min: 2
+          max: 20
+  - entity: number
+    name: PV compressor setpoint
+    category: config
+    icon: "mdi:solar-power"
+    dps:
+      - id: 120
+        name: value
+        type: integer
+        unit: C
+        range:
+          min: 1
+          max: 63
+  - entity: number
+    name: PV compressor differential
+    category: config
+    icon: "mdi:solar-power"
+    dps:
+      - id: 121
+        name: value
+        type: integer
+        unit: C
+        range:
+          min: 2
+          max: 20
+  - entity: number
+    name: PV electric heater setpoint
+    category: config
+    icon: "mdi:solar-power"
+    dps:
+      - id: 122
+        name: value
+        type: integer
+        unit: C
+        range:
+          min: 1
+          max: 75
+  - entity: number
+    name: PV electric heater differential
+    category: config
+    icon: "mdi:solar-power"
+    dps:
+      - id: 123
+        name: value
+        type: integer
+        unit: C
+        range:
+          min: 2
+          max: 20
+  - entity: number
+    name: Vacation days
+    category: config
+    icon: "mdi:beach"
+    dps:
+      - id: 158
+        name: value
+        type: integer
+        unit: d
+        range:
+          min: 2
+          max: 99
+  - entity: switch
+    name: Force compressor
+    icon: "mdi:heat-pump"
+    dps:
+      - id: 111
+        name: switch
+        type: boolean
+  - entity: switch
+    name: Force electric heater
+    icon: "mdi:heating-coil"
+    dps:
+      - id: 112
+        name: switch
+        type: boolean
+  - entity: switch
+    name: Start disinfection
+    icon: "mdi:bacteria"
+    dps:
+      - id: 129
+        name: switch
+        type: boolean
+  - entity: switch
+    name: Heat pump schedule
+    icon: "mdi:calendar-clock"
+    category: config
+    dps:
+      - id: 162
+        name: switch
+        type: boolean
+  - entity: switch
+    name: Recirculation pump schedule
+    icon: "mdi:calendar-clock"
+    category: config
+    dps:
+      - id: 163
+        name: switch
+        type: boolean
+  - entity: switch
+    name: Fan schedule
+    icon: "mdi:calendar-clock"
+    category: config
+    dps:
+      - id: 164
+        name: switch
+        type: boolean
